@@ -1,0 +1,72 @@
+* Font-lock Coverage Analysis
+
+** Currently Covered
+
+| Construction                        | Node Type              | Face                        |
+|-------------------------------------+------------------------+-----------------------------|
+| =@unboxed=, =@as=, =@doc=, =@deprecated= | =decorator_identifier=   | =font-lock-preprocessor-face= |
+| =@@doc("...")=                        | =extension_identifier=   | =font-lock-preprocessor-face= |
+| =%%private(...)=                      | =extension_identifier=   | =font-lock-preprocessor-face= |
+| =// comment=                          | =comment=                | =font-lock-comment-face=      |
+| =/** docstring */=                    | =comment=                | =font-lock-comment-face=      |
+| ="string"=, =`template`=                | =string=, =template_string= | =font-lock-string-face=       |
+| =type_identifier=                     | =type_identifier=        | =font-lock-type-face=         |
+| =module_identifier=                   | =module_identifier=      | =font-lock-constant-face=     |
+| =property_identifier= (incl =active?=)  | =property_identifier=    | =font-lock-property-*-face=   |
+| =value_identifier=                    | =value_identifier=       | =font-lock-variable-use-face= |
+| Variant constructors                | =variant_identifier=     | =font-lock-type-face=         |
+
+** TODO Gaps to Address
+
+*** TODO Regular expressions (ReScript v12)
+
+=/[a-z]+[a-zA-Z_]*/= - new in ReScript v12
+
+Need to add font-lock rule for =regular_expression= node type (if that's what the grammar calls it).
+
+*** TODO Docstring comments
+
+=/** ... */= comments are JSDoc-style docstrings. Currently highlighted as regular comments.
+
+Consider: Should these have a distinct face (e.g., =font-lock-doc-face=)?
+
+*** TODO Module type declarations
+
+#+begin_src rescript
+module type Identifier = {
+  type t
+  module Comparator: Belt.Id.Comparable with type t = t
+}
+#+end_src
+
+Need to verify:
+- Is =module type= keyword combination highlighted?
+- Are constraints (=with type t = t=) handled?
+
+*** TODO Spread in variants
+
+#+begin_src rescript
+type color = | ...status | String(string)
+#+end_src
+
+The =...= spread operator in variant definitions - verify it's covered.
+
+** Testing Commands
+
+Start isolated Emacs to inspect highlighting:
+
+#+begin_src shell
+eldev emacs test/resources/sample.res
+#+end_src
+
+Explore the parse tree interactively:
+
+#+begin_src shell
+eldev emacs --eval "(progn (find-file \"test/resources/sample.res\") (treesit-explore-mode))"
+#+end_src
+
+Or manually:
+
+#+begin_src shell
+emacs -Q -L . --eval "(require 'rescript-ts-mode)" test/resources/sample.res
+#+end_src

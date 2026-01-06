@@ -1,0 +1,85 @@
+* rescript-ts-mode
+
+An Emacs major mode for editing [[https://rescript-lang.org/][ReScript]] files, powered by tree-sitter.
+
+** Features
+
+- Syntax highlighting using tree-sitter font-lock
+- Smart indentation
+- Imenu support for navigating functions, types, modules, and exceptions
+- Navigation via =beginning-of-defun= and =end-of-defun=
+- JSX support
+- Comment handling (=//= and =/* */=)
+
+** Requirements
+
+- Emacs 29.1 or later (with tree-sitter support)
+- The [[https://github.com/rescript-lang/tree-sitter-rescript][tree-sitter grammar for ReScript]]
+
+** Installing the Tree-sitter Grammar
+
+Before using this mode, you need to install the ReScript tree-sitter grammar.
+You can do this with =treesit-install-language-grammar= or by adding it to
+=treesit-language-source-alist=:
+
+#+begin_src emacs-lisp
+(add-to-list 'treesit-language-source-alist
+             '(rescript "https://github.com/rescript-lang/tree-sitter-rescript"))
+
+;; Then run:
+;; M-x treesit-install-language-grammar RET rescript RET
+#+end_src
+
+** Installation
+
+*** =use-package=
+
+#+begin_src emacs-lisp
+(use-package rescript-ts-mode
+  :load-path "/path/to/rescript-ts-mode"
+  :mode ("\\.resi?\\'" . rescript-ts-mode))
+#+end_src
+
+** Configuration
+
+*** Indentation
+
+The default indentation offset is 2 spaces. You can customize it:
+
+#+begin_src emacs-lisp
+(setq rescript-ts-mode-indent-offset 4)
+#+end_src
+
+*** Font-lock Levels
+
+The mode defines four levels of syntax highlighting. By default, all are enabled.
+You can customize =treesit-font-lock-level= to control this:
+
+- Level 1: Comments
+- Level 2: Keywords, strings
+- Level 3: Constants, types, constructors, modules, decorators, numbers
+- Level 4: Functions, variables, properties, operators, JSX, brackets, delimiters
+
+** File Associations
+
+The mode automatically associates with =.res= and =.resi= files.
+
+** Development
+
+This project uses [[https://github.com/emacs-eldev/eldev][Eldev]] for development.
+
+*** Install Eldev
+
+#+begin_src shell
+curl -fsSL https://raw.github.com/emacs-eldev/eldev/master/webinstall/eldev | sh
+#+end_src
+
+*** Run tests
+
+#+begin_src shell
+eldev test
+#+end_src
+
+** License
+
+GPL-3.0-or-later

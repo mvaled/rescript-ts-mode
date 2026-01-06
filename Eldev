@@ -1,0 +1,16 @@
+; -*- mode: emacs-lisp; lexical-binding: t -*-
+
+(eldev-use-package-archive 'gnu-elpa)
+(eldev-use-package-archive 'melpa)
+
+;; Add test directory to load path for test-helper
+(eldev-add-loading-roots 'test "test")
+
+;; Install tree-sitter grammar for ReScript before running tests
+(add-hook 'eldev-test-hook
+          (lambda ()
+            (require 'treesit)
+            (add-to-list 'treesit-language-source-alist
+                         '(rescript "https://github.com/rescript-lang/tree-sitter-rescript"))
+            (unless (treesit-ready-p 'rescript t)
+              (treesit-install-language-grammar 'rescript))))
